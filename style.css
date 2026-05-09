@@ -1,7 +1,7 @@
 :root {
-    --primary: #F07820;
-    --secondary: #8B1A22;
-    --bg-light: #FEE9C8;
+    --primary: #4E8A6E;
+    --secondary: #1E4A35;
+    --bg-light: #E4F2EB;
     --white: #FFFFFF;
     --text-dark: #2D3436;
     --text-gray: #636E72;
@@ -200,7 +200,7 @@ body {
 
 .product-price {
     font-weight: 700;
-    color: var(--text-dark);
+    color: var(--secondary);
     font-size: 13px;
     margin-top: 8px;
 }
