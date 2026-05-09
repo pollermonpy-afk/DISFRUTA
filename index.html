@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Disfruta - Vendedor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#20B2AA">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <img src="https://pedidosya.dhmedia.io/image/pedidosya/restaurants/44323ce4-5b91-441a-a403-7fe74f5f04d0.jpg?quality=90&width=200" alt="Disfruta Helados & Açaí" class="logo-img">
+            </div>
+            <button id="cart-toggle" class="cart-btn">
+                <i data-lucide="shopping-cart"></i>
+                <span id="cart-count" class="cart-badge">0</span>
+            </button>
+        </header>
+
+        <!-- Category Selector -->
+        <nav class="categories">
+            <div class="categories-scroll">
+                <button class="category-item active" data-category="todos">Todos</button>
+                <button class="category-item" data-category="acai">Açaí</button>
+                <button class="category-item" data-category="helados">Helados</button>
+                <button class="category-item" data-category="combos">Combos</button>
+                <button class="category-item" data-category="cafeteria">Cafetería</button>
+                <button class="category-item" data-category="salados">Salados</button>
+            </div>
+        </nav>
+
+        <!-- Product Grid -->
+        <main class="product-container">
+            <div id="product-grid" class="product-grid">
+                <!-- Products will be injected by app.js -->
+            </div>
+        </main>
+
+        <!-- Product Detail Modal -->
+        <div id="product-modal" class="modal">
+            <div class="modal-content product-modal-content">
+                <div class="pm-topbar">
+                    <button onclick="closeProductModal()" class="pm-close-btn">
+                        <i data-lucide="x"></i>
+                    </button>
+                    <span id="pm-topbar-title" class="pm-topbar-title"></span>
+                </div>
+                <div class="pm-scroll">
+                    <div id="pm-img" class="pm-img"></div>
+                    <div class="pm-body">
+                        <h2 id="pm-name" class="pm-name"></h2>
+                        <p id="pm-desc" class="pm-desc"></p>
+
+                        <div class="pm-qty-section">
+                            <span>Unidades</span>
+                            <div class="qty-controls">
+                                <button class="qty-btn" onclick="modalQtyMinus()">−</button>
+                                <span id="pm-qty">1</span>
+                                <button class="qty-btn" onclick="modalQtyPlus()">+</button>
+                            </div>
+                        </div>
+
+                        <div class="pm-notes-section">
+                            <label class="pm-notes-label">Notas para este producto</label>
+                            <p class="pm-notes-hint">El local intentará seguirlas cuando lo prepare.</p>
+                            <textarea id="pm-notes" class="pm-notes-textarea" placeholder="Escribe las instrucciones que necesites." oninput="updateNoteCount()" maxlength="250"></textarea>
+                            <span id="pm-note-count" class="pm-note-count">0/250</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="pm-footer">
+                    <button class="checkout-btn pm-add-btn" onclick="addFromModal()">
+                        <span>Agregar a mi pedido</span>
+                        <span id="pm-btn-price">Gs 0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cart Modal (Glassmorphism) -->
+        <div id="cart-modal" class="modal">
+            <div class="modal-content glass">
+                <div class="modal-header">
+                    <h2>Tu Pedido</h2>
+                    <button id="close-cart" class="close-btn"><i data-lucide="x"></i></button>
+                </div>
+                <div id="cart-items" class="cart-items">
+                    <!-- Cart items injected by app.js -->
+                    <div class="empty-cart">El carrito está vacío</div>
+                </div>
+                <div class="cart-footer">
+                    <div class="total-container">
+                        <span>Total:</span>
+                        <span id="cart-total">0 GS</span>
+                    </div>
+                    <button id="checkout-btn" class="checkout-btn">
+                        <span>Confirmar Pedido</span>
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Mapa -->
+        <section class="map-section">
+            <div class="map-header">
+                <div class="map-header-left">
+                    <i data-lucide="map-pin" style="color:white;width:20px;height:20px;min-width:20px"></i>
+                    <div>
+                        <h3>Nuestra Ubicación</h3>
+                        <p>Ciudad del Este, Paraguay</p>
+                    </div>
+                </div>
+                <a href="https://maps.app.goo.gl/69wMvv3wGQUKzcpS7" target="_blank" class="map-open-btn">
+                    <i data-lucide="external-link" style="width:13px;height:13px"></i>
+                    Abrir en Maps
+                </a>
+            </div>
+            <iframe
+                class="map-iframe"
+                src="https://maps.google.com/maps?q=-25.5063032,-54.654224&output=embed&hl=es&z=17"
+                allowfullscreen
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+            <div class="map-footer">
+                <div class="map-footer-icon">
+                    <i data-lucide="clock" style="width:18px;height:18px"></i>
+                </div>
+                <div class="map-footer-text">
+                    <strong>Horario de Atención</strong>
+                    <span>Lunes a Sábado: 9:00 - 21:00 hs</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Success Message -->
+        <div id="toast" class="toast">Pedido enviado a WhatsApp</div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
